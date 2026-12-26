@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Supabase Storage — store and serve any type of digital content.">
+  <title>Storage | Supabase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page" id="top" aria-label="Supabase Storage landing page">
+    <img
+      class="reference"
+      src="assets/figma-reference.png"
+      alt="Supabase Storage landing page"
+    >
+
+    <!-- Scroll targets -->
+    <span class="section-anchor" id="product" style="top: 0;"></span>
+    <span class="section-anchor" id="dashboard" style="top: 29%;"></span>
+    <span class="section-anchor" id="developers" style="top: 48%;"></span>
+    <span class="section-anchor" id="policies" style="top: 63%;"></span>
+    <span class="section-anchor" id="beta" style="top: 58%;"></span>
+    <span class="section-anchor" id="pricing" style="top: 78%;"></span>
+
+    <!-- Header Dropdown Menus -->
+    <div class="dropdown" id="dropdown-product" role="menu">
+      <a href="https://supabase.com/database" target="_blank" rel="noopener noreferrer" role="menuitem">Database</a>
+      <a href="https://supabase.com/auth" target="_blank" rel="noopener noreferrer" role="menuitem">Authentication</a>
+      <a href="#top" role="menuitem">Storage</a>
+      <a href="#beta" role="menuitem">Functions (Coming soon)</a>
+      <a href="#pricing" role="menuitem">Pricing</a>
+    </div>
+    <div class="dropdown" id="dropdown-developers" role="menu">
+      <a href="https://supabase.com/docs/guides/storage" target="_blank" rel="noopener noreferrer" role="menuitem">Documentation</a>
+      <a href="https://supabase.com/docs/reference/javascript/storage-createbucket" target="_blank" rel="noopener noreferrer" role="menuitem">API Reference</a>
+      <a href="https://supabase.com/docs/guides" target="_blank" rel="noopener noreferrer" role="menuitem">Guides</a>
+      <a href="https://github.com/supabase/supabase" target="_blank" rel="noopener noreferrer" role="menuitem">GitHub</a>
+    </div>
+
+    <!-- Dynamic Tab Panels (only visible when switching away from default tab) -->
+    <div class="dynamic-panel" id="dash-overlay" aria-live="polite">
+      <h3 id="dash-title">File previews</h3>
+      <p id="dash-desc">Preview any media type, including video and audio.</p>
+    </div>
+
+    <div class="dynamic-panel code-overlay" id="api-overlay" aria-live="polite">
+      <pre id="api-code-display"></pre>
+    </div>
+
+    <div class="dynamic-panel code-overlay" id="policy-overlay" aria-live="polite">
+      <pre id="policy-code-display"></pre>
+      <div class="policy-desc">
+        <h4 id="policy-title"></h4>
+        <p id="policy-desc-text"></p>
+      </div>
+    </div>
+
+    <!-- Interactive Hotspots -->
+    <nav class="hotspots" aria-label="Interactive page elements">
+      <!-- Header -->
+      <a class="hit hit-logo-top" href="#top" data-label="Supabase Home" aria-label="Supabase Home"></a>
+      <button type="button" class="hit hit-product" data-dropdown="dropdown-product" data-label="Product menu" aria-label="Product menu" aria-expanded="false"></button>
+      <button type="button" class="hit hit-developers" data-dropdown="dropdown-developers" data-label="Developers menu" aria-label="Developers menu" aria-expanded="false"></button>
+      <a class="hit hit-beta" href="#beta" data-label="Beta" aria-label="Beta"></a>
+      <a class="hit hit-pricing" href="#pricing" data-label="Pricing" aria-label="Pricing"></a>
+      <a class="hit hit-start-top" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" data-label="Start your project" aria-label="Start your project"></a>
+      <a class="hit hit-signin" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" data-label="Sign in" aria-label="Sign in"></a>
+
+      <!-- Hero -->
+      <a class="hit hit-hero-start" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" data-label="Start a project" aria-label="Start a project"></a>
+
+      <!-- Dashboard Section -->
+      <button type="button" class="hit hit-tab hit-dash-tab-0 is-active" data-dash="0" data-label="File previews" aria-label="File previews"></button>
+      <button type="button" class="hit hit-tab hit-dash-tab-1" data-dash="1" data-label="Column view" aria-label="Column view"></button>
+      <button type="button" class="hit hit-tab hit-dash-tab-2" data-dash="2" data-label="List view" aria-label="List view"></button>
+      <button type="button" class="hit hit-tab hit-dash-tab-3" data-dash="3" data-label="Multi select actions" aria-label="Multi select actions"></button>
+      <button type="button" class="hit hit-tab hit-dash-tab-4" data-dash="4" data-label="Path navigator" aria-label="Path navigator"></button>
+      <a class="hit hit-example-card" href="https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-ts-user-management" target="_blank" rel="noopener noreferrer" data-label="Profile management example" aria-label="Open profile management example"></a>
+      <a class="hit hit-example-repo" href="https://github.com/supabase/supabase/tree/master/examples/user-management/nextjs-ts-user-management" target="_blank" rel="noopener noreferrer" data-label="nextjs-ts-user-management" aria-label="Open repository on GitHub"></a>
+      <a class="hit hit-deploy" href="https://vercel.com/new" target="_blank" rel="noopener noreferrer" data-label="Deploy on Vercel" aria-label="Deploy example on Vercel"></a>
+
+      <!-- API Section -->
+      <button type="button" class="hit hit-tab hit-api-tab-0 is-active" data-api="0" data-label="Upload a file" aria-label="Upload a file"></button>
+      <button type="button" class="hit hit-tab hit-api-tab-1" data-api="1" data-label="Download a file" aria-label="Download a file"></button>
+      <button type="button" class="hit hit-tab hit-api-tab-2" data-api="2" data-label="List files" aria-label="List files"></button>
+      <button type="button" class="hit hit-tab hit-api-tab-3" data-api="3" data-label="Move and rename files" aria-label="Move and rename files"></button>
+      <button type="button" class="hit hit-tab hit-api-tab-4" data-api="4" data-label="Delete files" aria-label="Delete files"></button>
+      <button type="button" class="hit hit-api-copy" data-copy="api" data-label="Copy API code" aria-label="Copy API code"></button>
+      <button type="button" class="hit hit-cs-cdn" data-toast="CDN integration is coming soon!" data-label="CDN Coming soon" aria-label="CDN integration coming soon"></button>
+      <button type="button" class="hit hit-cs-opt" data-toast="Auto transformation & optimisation is coming soon!" data-label="Optimization Coming soon" aria-label="Auto transformation coming soon"></button>
+
+      <!-- Policies Section -->
+      <button type="button" class="hit hit-tab hit-pol-tab-0 is-active" data-pol="0" data-label="Public access to a bucket" aria-label="Public access to a bucket"></button>
+      <button type="button" class="hit hit-tab hit-pol-tab-1" data-pol="1" data-label="Public access to a folder" aria-label="Public access to a folder"></button>
+      <button type="button" class="hit hit-tab hit-pol-tab-2" data-pol="2" data-label="Authenticated access to a bucket" aria-label="Authenticated access to a bucket"></button>
+      <button type="button" class="hit hit-pol-copy" data-copy="policy" data-label="Copy SQL policy" aria-label="Copy SQL policy"></button>
+      <a class="hit hit-docs" href="https://supabase.com/docs/guides/storage" target="_blank" rel="noopener noreferrer" data-label="Explore documentation" aria-label="Explore documentation"></a>
+
+      <!-- CTA -->
+      <a class="hit hit-cta" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer" data-label="Start your project" aria-label="Start your project"></a>
+
+      <!-- Footer -->
+      <a class="hit hit-logo-footer" href="#top" data-label="Back to top" aria-label="Back to top"></a>
+      <a class="hit hit-social-tw" href="https://twitter.com/supabase" target="_blank" rel="noopener noreferrer" data-label="Twitter" aria-label="Supabase on Twitter"></a>
+      <a class="hit hit-social-gh" href="https://github.com/supabase/supabase" target="_blank" rel="noopener noreferrer" data-label="GitHub" aria-label="Supabase on GitHub"></a>
+
+      <!-- Product Column -->
+      <a class="hit hit-ftr-db" href="https://supabase.com/database" target="_blank" rel="noopener noreferrer" data-label="Database" aria-label="Database"></a>
+      <a class="hit hit-ftr-auth" href="https://supabase.com/auth" target="_blank" rel="noopener noreferrer" data-label="Authentication" aria-label="Authentication"></a>
+      <a class="hit hit-ftr-storage" href="#top" data-label="Storage" aria-label="Storage"></a>
+      <button type="button" class="hit hit-ftr-func" data-toast="Edge Functions — Coming soon!" data-label="Functions" aria-label="Functions coming soon"></button>
+      <a class="hit hit-ftr-pricing" href="https://supabase.com/pricing" target="_blank" rel="noopener noreferrer" data-label="Pricing" aria-label="Pricing"></a>
+
+      <!-- Resources Column -->
+      <a class="hit hit-ftr-support" href="https://supabase.com/support" target="_blank" rel="noopener noreferrer" data-label="Support" aria-label="Support"></a>
+      <a class="hit hit-ftr-cases" href="https://supabase.com/customers" target="_blank" rel="noopener noreferrer" data-label="Case Studies" aria-label="Case Studies"></a>
+      <a class="hit hit-ftr-status" href="https://status.supabase.com/" target="_blank" rel="noopener noreferrer" data-label="System Status" aria-label="System Status"></a>
+      <a class="hit hit-ftr-terms" href="https://supabase.com/terms" target="_blank" rel="noopener noreferrer" data-label="Terms of service" aria-label="Terms of service"></a>
+
+      <!-- Developers Column -->
+      <a class="hit hit-ftr-docs" href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer" data-label="Documentation" aria-label="Documentation"></a>
+      <a class="hit hit-ftr-api" href="https://supabase.com/docs/reference" target="_blank" rel="noopener noreferrer" data-label="API Reference" aria-label="API Reference"></a>
+      <a class="hit hit-ftr-guides" href="https://supabase.com/docs/guides" target="_blank" rel="noopener noreferrer" data-label="Guides" aria-label="Guides"></a>
+
+      <!-- Company Column -->
+      <a class="hit hit-ftr-blog" href="https://supabase.com/blog" target="_blank" rel="noopener noreferrer" data-label="Blog" aria-label="Blog"></a>
+      <a class="hit hit-ftr-oss" href="https://supabase.com/open-source" target="_blank" rel="noopener noreferrer" data-label="Open Source" aria-label="Open Source"></a>
+      <a class="hit hit-ftr-humans" href="https://supabase.com/humans.txt" target="_blank" rel="noopener noreferrer" data-label="Humans.txt" aria-label="Humans.txt"></a>
+      <a class="hit hit-ftr-lawyers" href="https://supabase.com/lawyers.txt" target="_blank" rel="noopener noreferrer" data-label="Lawyers.txt" aria-label="Lawyers.txt"></a>
+
+      <!-- Theme Switcher -->
+      <button type="button" class="hit hit-theme-light" data-theme="light" data-label="Light theme" aria-label="Light theme" aria-pressed="false"></button>
+      <button type="button" class="hit hit-theme-toggle" data-theme="toggle" data-label="Toggle theme" aria-label="Toggle theme" aria-pressed="false"></button>
+      <button type="button" class="hit hit-theme-dark" data-theme="dark" data-label="Dark theme" aria-label="Dark theme" aria-pressed="true"></button>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
